@@ -28,17 +28,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-Record your plan here before editing code.
-
-- Implement data models, starting with required fields and defaults.
-- Implement seed data so representative users, teams, activities, and workouts exist and remain idempotent.
-- Implement API behavior in this order:
-    - Input-safe activity creation and listing.
-    - Team creation and listing.
-    - Leaderboard aggregation and ranking.
-    - User-specific workout suggestions.
-- Implement the frontend using routes, a shared API client, loading/empty/error states, and then the four capability views.
-- Validate incrementally: data tests → API tests → frontend tests → backend build → frontend build.
+- Presentation tier decision: Use React 19 routes and components in `octofit-tracker/frontend/src`, with `src/api/client.ts` for relative `/api` requests and accessible loading, empty, and error states.
+- Logic tier decision: Use Express routes and explicit services in `octofit-tracker/backend/src` for validation and `/api/*` behavior on port `8000`.
+- Data tier decision: Use Mongoose schemas and stable seed upserts in `octofit-tracker/backend/src/models` and `src/scripts/seed.ts`, preserving unrelated MongoDB records.
+- Activity tracking approach: Validate and resolve existing users and teams, store submitted minutes and relationships, compute positive points, and set `occurredAt`.
+- Team management approach: Require a nonblank name and mascot, default members to an empty array, and expose team membership records.
+- Leaderboard approach: Aggregate activity points by team, sort totals highest first, and assign a 1-based rank.
+- Workout suggestions approach: Find the matching seeded user by email and recommend workout records whose focus matches the user's goal or recent activity.
 
 ## Test plan
 
