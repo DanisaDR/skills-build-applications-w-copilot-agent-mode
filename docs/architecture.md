@@ -28,15 +28,22 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-Record your plan here before editing code.
+- Presentation tier decision: Keep React 19, Vite, React Router, and Bootstrap presentation unchanged until the frontend tier; use relative `/api` paths through the shared client in later implementation.
+- Logic tier decision: Leave Express routes and services unchanged while completing the data tier; preserve `/api/*` contracts for the API tier.
+- Data tier decision: Implement Mongoose invariants in `octofit-tracker/backend/src/models` and representative, stable fixtures in `src/scripts/seed.ts`, preserving unrelated MongoDB records.
+- Activity tracking approach: Add required relationships and fields for user, team, type, minutes, points, and `occurredAt`; run the data contract after this model first.
+- Team management approach: Require team name and mascot, default members to an empty array, and keep member ObjectIds linked to users.
+- Leaderboard approach: Preserve activity point data in the model seed so the API tier can aggregate totals without changing data-contract expectations.
+- Workout suggestions approach: Require workout focus, minutes, and difficulty, and seed endurance and strength representatives for later user-pattern matching.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+## Step 2 implementation plan
+
+- Scope only Mongoose models and `src/scripts/seed.ts`; do not edit API routes/services or React components.
+- Add required validation in `User`, `Team`, `Activity`, and `Workout`, including team member defaults and relationship fields.
+- Seed at least three users/teams/activities/workouts through stable upserts; reconcile a demo user's previous team membership.
+- Preserve sentinel and unrelated records, and never call `deleteMany({})` in seed logic.
+- Verify each change with `npm run test:data --prefix octofit-tracker/backend`.
+- Run `npm run seed --prefix octofit-tracker/backend` twice to confirm idempotency.
 
 ## Test plan
 
